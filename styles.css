@@ -838,3 +838,8 @@ h1,h2,.brand-name{font-weight:800;letter-spacing:-.035em}
 .privacy-body section[lang="ms"] h3{scroll-margin-top:2rem}
 @media(max-width:380px){.privacy-main{padding-inline:16px}.privacy-hero h1{overflow-wrap:break-word}.fn-legal-link{padding:1rem}}
 @media(prefers-reduced-motion:reduce){.fn-legal-link{transition:none}}
+
+/* QA 8 Dec 2026: WCAG fixes for the archived site */
+.server-card h3 { margin:0; font-size:17px; font-weight:680; letter-spacing:-.04em; }
+.stream-art-monogram { opacity:1; }
+table td a { display:inline-block; min-height:24px; padding-block:2px; }
