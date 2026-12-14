@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
 Sitemap: https://fnsquadofficial.github.io/v2/sitemap.xml
-Sitemap: https://fnsquadofficial.github.io/sitemap.xml
