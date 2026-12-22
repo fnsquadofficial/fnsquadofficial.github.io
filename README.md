@@ -6,6 +6,13 @@
 >
 > This repository preserves the previous website. Its news, policies and server details may be outdated. Make current website updates in V2. The implementation notes below describe this historical version.
 
+## Archive maintenance (December 2026)
+
+- Each archive page's canonical and `og:url` point to its V2 twin, so search engines and link previews treat V2 as the current version. The archive sitemap was removed.
+- `robots.txt` here is the only one crawlers read for the whole `fnsquadofficial.github.io` domain, and it advertises the V2 sitemap. **Keep this repository and that file**, even as an archive.
+- `404.html` catches old links at the domain root and sends people to V2. Missing pages under `/v2/` use V2's own 404 page.
+- The deploy publishes only the website: `README.md`, `docs/` and `.github/` stay on GitHub. It also fails if a webhook, token or private key appears in the files.
+
 Static site for GitHub Pages. No build step, no third-party scripts.
 
 ## Brand system

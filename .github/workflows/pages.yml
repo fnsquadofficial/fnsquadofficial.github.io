@@ -7,14 +7,24 @@ jobs:
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
-      - name: Keep legacy page URLs working
+      - name: Check for secrets
         run: |
+          pattern='discord(app)?\.com/api/webhooks/[0-9]+/[A-Za-z0-9_-]+|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|xox[abprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY'
+          if grep -rnIE --exclude-dir=.git "$pattern" . ; then
+            echo "::error::A secret was found above. Remove it, and revoke it with the service that issued it."
+            exit 1
+          fi
+      # Publish only the website. README, docs/ and workflow files stay on GitHub, not on the site.
+      - name: Collect the site files
+        run: |
+          mkdir _site
+          tar --exclude=./.git --exclude=./.github --exclude=./docs --exclude=./README.md --exclude=./_site -cf - . | tar -xf - -C _site
           for page in community fn-smp freakynews privacy; do
-            cp "$page/index.html" "$page.html"
+            cp "_site/$page/index.html" "_site/$page.html"
           done
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: . }
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: _site }
       - id: d
         uses: actions/deploy-pages@v4
