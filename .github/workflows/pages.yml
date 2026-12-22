@@ -24,7 +24,7 @@ jobs:
           for page in community fn-smp freakynews privacy; do
             cp "_site/$page/index.html" "_site/$page.html"
           done
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with: { path: _site }
       - id: d
         uses: actions/deploy-pages@v4
