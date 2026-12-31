@@ -1,0 +1,8 @@
+# How to report a security problem on the FN Squad website (RFC 9116).
+# Cara melaporkan masalah keselamatan laman web FN Squad.
+# Renew the Expires date every December.
+Contact: mailto:fnsquadofficial@gmail.com
+Expires: 2027-12-30T16:00:00.000Z
+Preferred-Languages: ms, en
+Canonical: https://fnsquadofficial.github.io/.well-known/security.txt
+Policy: https://github.com/fnsquadofficial/v2/security/policy
